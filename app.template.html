@@ -1,105 +1,116 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"{{THEME}}>
   <head>
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <title>TSprite</title>
-    <link rel="icon" href="data:image/png;base64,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" />
+    <link rel="icon" href="{{ICON}}" />
     <style>{{STYLES}}</style>
     <script type="importmap">{{IMPORT_MAP}}</script>
     <script type="module">{{MAIN_MODULE}}</script>
   </head>
   <body>
-    <header class="app-header">
-      <div class="header-inner">
-        <div class="brand">
-          <img src="data:image/png;base64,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" width="64" height="64" alt="" />
-          <div class="brand-heading">
-            <h1><span class="brand-t">T</span><span class="brand-rest">Sprite</span></h1>
-            <p class="brand-credit">By Pixivic</p>
-          </div>
+    <header>
+      <div class="brand">
+        <img src="{{ICON}}" width="64" height="64" alt="" />
+        <div>
+          <h1><span class="brand-t">T</span>Sprite</h1>
+          <p class="brand-credit">By Pixivic</p>
         </div>
-        <nav aria-label="Tools">
-          <button id="scale-tab" class="tool-tab" type="button" aria-pressed="true">
-            Scale Tools
-          </button>
-          <button id="tile-tab" class="tool-tab" type="button" aria-pressed="false">
-            Tile Tools
-          </button>
-        </nav>
       </div>
+      <nav aria-label="Tools">
+        <button id="scale-tab" class="tool-tab" type="button" aria-pressed="true">
+          Scale Tools
+        </button>
+        <button id="tile-tab" class="tool-tab" type="button" aria-pressed="false">
+          Tile Tools
+        </button>
+      </nav>
     </header>
     <main class="workspace">
-      <div class="queue-column"><section class="queue-panel" aria-labelledby="queue-title">
-        <div class="panel-heading">
-          <h2 id="queue-title">Sprites</h2>
-          <button id="clear" type="button" disabled>Clear</button>
-        </div>
-        <div id="dropzone" class="dropzone">
-          <span class="chest" aria-hidden="true"><span></span><span></span></span>
-          <span id="drop-label">Drop sprites here</span>
-          <button id="browse" type="button">Choose files</button>
-          <input
-            id="file-input"
-            type="file"
-            multiple
-            accept=".png,.webp,.jpg,.jpeg,.bmp,image/png,image/webp,image/jpeg,image/bmp"
-            hidden
-          />
-        </div>
-        <div id="empty" class="empty">No files in queue</div>
-        <div id="file-list" class="file-list" hidden></div>
-      </section>
-      <section class="output-folder-panel" aria-labelledby="output-folder-title">
-        <h2 id="output-folder-title">Output folder</h2>
-        <input id="output-path" type="text" aria-label="Output folder path" value="Downloads" readonly spellcheck="false" />
-        <button id="choose-output-folder" type="button">Choose…</button>
-      </section></div>
+      <div class="queue-column">
+        <section class="queue-panel" aria-labelledby="queue-title">
+          <div class="panel-heading">
+            <h2 id="queue-title">Sprites</h2>
+            <button id="clear" type="button" disabled>Clear</button>
+          </div>
+          <div id="dropzone" class="dropzone">
+            <span class="chest" aria-hidden="true"><span></span><span></span></span>
+            <span id="drop-label">Drop sprites here</span>
+            <button id="browse" type="button">Choose files</button>
+            <input
+              id="file-input"
+              type="file"
+              multiple
+              accept=".png,.webp,.jpg,.jpeg,.bmp,image/png,image/webp,image/jpeg,image/bmp"
+              hidden
+            />
+          </div>
+          <div id="empty">No files in queue</div>
+          <div id="file-list" class="file-list" hidden></div>
+        </section>
+        <section class="output-folder-panel" aria-labelledby="output-folder-title">
+          <h2 id="output-folder-title">Output folder</h2>
+          <input id="output-path" type="text" aria-label="Output folder path" value="Downloads" readonly spellcheck="false" />
+          <button id="choose-output-folder" type="button">Choose…</button>
+        </section>
+      </div>
       <aside class="controls" aria-label="Processing controls">
         <form id="scale-settings">
           <h2>Scale</h2>
-          <label class="field">Operation<select id="scale-operation">
-            <option value="descale">Descale</option>
-            <option value="upscale">Upscale</option>
-          </select></label>
+          <label class="field">
+            Operation
+            <select id="scale-operation">
+              <option value="descale">Descale</option>
+              <option value="upscale">Upscale</option>
+            </select>
+          </label>
           <div class="field-grid">
-            <label class="field">Input scale<select id="scale-input">
-              <option value="1">1×</option>
-              <option value="2" selected>2×</option>
-              <option value="3">3×</option>
-              <option value="4">4×</option>
-              <option value="8">8×</option>
-              <option value="16">16×</option>
-            </select></label>
-            <label class="field">Output scale<select id="scale-output">
-              <option value="1" selected>1×</option>
-              <option value="2">2×</option>
-              <option value="3">3×</option>
-              <option value="4">4×</option>
-              <option value="8">8×</option>
-              <option value="16">16×</option>
-            </select></label>
+            <label class="field">
+              Input scale
+              <select id="scale-input">
+                <option value="1">1×</option>
+                <option value="2" selected>2×</option>
+                <option value="3">3×</option>
+                <option value="4">4×</option>
+                <option value="8">8×</option>
+                <option value="16">16×</option>
+              </select>
+            </label>
+            <label class="field">
+              Output scale
+              <select id="scale-output">
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="3">3×</option>
+                <option value="4">4×</option>
+                <option value="8">8×</option>
+                <option value="16">16×</option>
+              </select>
+            </label>
           </div>
         </form>
         <form id="tile-settings" hidden>
           <h2>Tiles</h2>
-          <label class="field"
-            >Operation<select id="tile-operation">
+          <label class="field">
+            Operation
+            <select id="tile-operation">
               <option value="stitch">Stitch</option>
               <option value="separate">Separate</option>
-            </select></label
-          >
+            </select>
+          </label>
           <div class="field-grid">
-            <label class="field"
-              >Input scale<select id="tile-scale">
+            <label class="field">
+              Input scale
+              <select id="tile-scale">
                 <option value="1">1×</option>
                 <option value="2" selected>2×</option>
-              </select></label
-            >
-            <label class="field"
-              >Output scale<select id="tile-output">
+              </select>
+            </label>
+            <label class="field">
+              Output scale
+              <select id="tile-output">
                 <option value="0">Match input</option>
                 <option value="1">1×</option>
                 <option value="2">2×</option>
@@ -107,30 +118,33 @@
                 <option value="4">4×</option>
                 <option value="8">8×</option>
                 <option value="16">16×</option>
-              </select></label
-            >
-            <label class="field"
-              >Tile cell size<select id="tile-base">
+              </select>
+            </label>
+            <label class="field">
+              Tile cell size
+              <select id="tile-base">
                 <option value="8">8×8 px</option>
                 <option value="16">16×16 px</option>
                 <option value="32">32×32 px</option>
-              </select></label
-            >
-            <label class="field"
-              >Grid gap<select id="tile-gap">
+              </select>
+            </label>
+            <label class="field">
+              Grid gap
+              <select id="tile-gap">
                 <option value="1">1 px</option>
                 <option value="2">2 px</option>
-              </select></label
-            >
+              </select>
+            </label>
           </div>
-          <label class="field"
-            >Grid color<select id="tile-fill">
+          <label class="field">
+            Grid color
+            <select id="tile-fill">
               <option value="transparent">Transparent</option>
               <option value="pink">Pink</option>
               <option value="black">Black</option>
               <option value="white">White</option>
-            </select></label
-          >
+            </select>
+          </label>
         </form>
         <div class="actions">
           <button id="run" class="primary" type="button" disabled>Convert all to 1×</button>
@@ -165,8 +179,8 @@
           </div>
           <p class="file-warning" hidden></p>
           <div class="file-export">
-            <span class="output-name"></span
-            ><button class="download" type="button">Save PNG</button>
+            <span class="output-name"></span>
+            <button class="download" type="button">Save PNG</button>
           </div>
         </div>
       </article>

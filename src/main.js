@@ -1,4 +1,3 @@
-
 import { processImage } from '#image';
 import { ImageQueue, outputNames } from '#queue';
 import { createZip } from '#zip';
@@ -11,7 +10,6 @@ const cards = new WeakMap();
 const progress = { scale: null, tile: null };
 let active = 'scale';
 const scaleChoices = { descale: { input: 2, output: 1 }, upscale: { input: 1, output: 2 } };
-let ready = false;
 
 function configFor(tool) {
   if (tool === 'scale') {
@@ -315,9 +313,9 @@ function render() {
     get(tool + '-tab').setAttribute('aria-pressed', String(tool === active));
     get(tool + '-settings').hidden = tool !== active;
     for (const control of get(tool + '-settings').elements)
-      control.disabled = !ready || queues[tool].busy;
+      control.disabled = queues[tool].busy;
   }
-  if (ready && !queues.tile.busy) {
+  if (!queues.tile.busy) {
     const stitch = get('tile-operation').value === 'stitch';
     get('tile-fill').disabled = stitch;
   }
@@ -330,11 +328,11 @@ function render() {
       : config.mode === 'stitch'
         ? 'Stitch all tiles'
         : 'Separate all tiles';
-  get('run').disabled = !ready || queue.busy || done === queue.files.length;
+  get('run').disabled = queue.busy || done === queue.files.length;
   get('export').disabled = queue.busy || !done;
   get('clear').disabled = queue.busy || !queue.files.length;
-  get('browse').disabled = !ready || queue.busy;
-  get('file-input').disabled = !ready || queue.busy;
+  get('browse').disabled = queue.busy;
+  get('file-input').disabled = queue.busy;
   get('choose-output-folder').disabled = queues.scale.busy || queues.tile.busy;
   get('empty').hidden = !!queue.files.length;
   get('file-list').hidden = !queue.files.length;
@@ -358,7 +356,6 @@ function render() {
 }
 
 function addFiles(files) {
-  if (!ready) return;
   const skipped = queues[active].add(files);
   setMessage(
     active,
@@ -370,7 +367,7 @@ function addFiles(files) {
 async function run() {
   const tool = active;
   const queue = queues[tool];
-  if (!ready || queue.busy || !queue.files.some((entry) => entry.status !== 'done')) return;
+  if (queue.busy || !queue.files.some((entry) => entry.status !== 'done')) return;
   setMessage(tool, '');
   const newEntries = new Set(queue.files.filter((entry) => entry.status !== 'done'));
   try {
@@ -449,6 +446,20 @@ async function exportZip() {
   }
 }
 
+function updateScaleOptions() {
+  const input = get('scale-input');
+  const output = get('scale-output');
+  const descale = get('scale-operation').value === 'descale';
+  const valid = (from, to) => descale ? from > to : from < to;
+
+  for (const option of input.options) {
+    option.disabled = !valid(Number(option.value), Number(output.value));
+  }
+  for (const option of output.options) {
+    option.disabled = !valid(Number(input.value), Number(option.value));
+  }
+}
+
 for (const tool of ['scale', 'tile']) {
   get(tool + '-tab').addEventListener('click', () => {
     active = tool;
@@ -507,17 +518,6 @@ get('tile-settings').addEventListener('change', () => {
   queues.tile.invalidate();
   setMessage('tile', '');
 });
-function updateScaleOptions() {
-  const mode = get('scale-operation').value;
-  const input = Number(get('scale-input').value);
-  const output = Number(get('scale-output').value);
-  for (const option of get('scale-input').options) {
-    option.disabled = mode === 'descale' ? Number(option.value) <= output : Number(option.value) >= output;
-  }
-  for (const option of get('scale-output').options) {
-    option.disabled = mode === 'descale' ? Number(option.value) >= input : Number(option.value) <= input;
-  }
-}
 get('scale-settings').addEventListener('change', (event) => {
   if (event.target.id === 'scale-operation') {
     const selection = scaleChoices[event.target.value];
@@ -533,16 +533,25 @@ get('scale-settings').addEventListener('change', (event) => {
   queues.scale.invalidate();
   setMessage('scale', '');
 });
-for (const type of ['dragover', 'drop'])
+
+const dropzone = get('dropzone');
+for (const type of ['dragover', 'drop']) {
   document.addEventListener(type, (event) => event.preventDefault());
-for (const type of ['dragenter', 'dragover'])
-  get('dropzone').addEventListener(type, (event) => {
+}
+for (const type of ['dragenter', 'dragover']) {
+  dropzone.addEventListener(type, (event) => {
     event.preventDefault();
-    if (!queues[active].busy) get('dropzone').classList.add('dragging');
+    if (!queues[active].busy) dropzone.classList.add('dragging');
   });
-for (const type of ['dragleave', 'drop'])
-  get('dropzone').addEventListener(type, () => get('dropzone').classList.remove('dragging'));
-get('dropzone').addEventListener('drop', (event) => addFiles(event.dataTransfer.files));
+}
+dropzone.addEventListener('dragleave', (event) => {
+  if (!dropzone.contains(event.relatedTarget)) dropzone.classList.remove('dragging');
+});
+dropzone.addEventListener('drop', (event) => {
+  dropzone.classList.remove('dragging');
+  addFiles(event.dataTransfer.files);
+});
+
 document.addEventListener('keydown', (event) => {
   if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
   if (event.key.toLowerCase() === 'o') {
@@ -555,8 +564,6 @@ document.addEventListener('keydown', (event) => {
 });
 
 updateScaleOptions();
-ready = true;
 render();
 keepDesktopAlive((message) => setMessage(active, message, true));
 void restoreOutputFolder();
-

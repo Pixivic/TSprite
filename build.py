@@ -13,29 +13,37 @@ def data_url(path, mime):
     return f'data:{mime};base64,{encoded}'
 
 
-def build_page(images, font):
-    modules = ('image', 'queue', 'zip', 'desktop')
-    imports = {f'#{name}': data_url(root / 'src' / f'{name}.js', 'text/javascript')
-               for name in modules}
+textures = {
+    'splash': 'SplashScreens/Splash_9_0.png',
+    'back': 'UI/PanelBackground.png',
+    'border': 'UI/PanelBorder.png',
+    'button': 'UI/ButtonBacking.png',
+    'inner': 'UI/InnerPanelBackground.png',
+    'chest': 'Tiles_21.png',
+}
+
+
+def build_styles(images, font):
     styles = (root / 'src/style.css').read_text('utf-8')
     face = f'url("{data_url(font, "font/ttf")}")' if font else 'local("Andy")'
-    styles = styles.replace('{{ANDY}}', face)
+    variables = []
     if images:
-        textures = {
-            'splash': 'SplashScreens/Splash_9_0.png',
-            'back': 'UI/PanelBackground.png',
-            'border': 'UI/PanelBorder.png',
-            'button': 'UI/ButtonBacking.png',
-            'inner': 'UI/InnerPanelBackground.png',
-            'chest': 'Tiles_21.png',
-        }
-        styles += '\n:root { --radius: 0; --chest-display: grid; --border-color: #121936;\n'
-        for key, path in textures.items():
-            styles += f'  --{key}: url("{data_url(images / path, "image/png")}");\n'
-        styles += '}'
+        for name, path in textures.items():
+            url = data_url(images / path, 'image/png')
+            variables.append(f'--{name}: url("{url}");')
 
+    return styles.replace('{{ANDY}}', face).replace('{{TEXTURES}}', '\n  '.join(variables))
+
+
+def build_page(images, font):
+    imports = {
+        f'#{name}': data_url(root / 'src' / f'{name}.js', 'text/javascript')
+        for name in ('image', 'queue', 'zip', 'desktop')
+    }
     html = (root / 'app.template.html').read_text('utf-8')
-    html = html.replace('{{STYLES}}', styles)
+    html = html.replace('{{ICON}}', data_url(root / 'assets/icon.png', 'image/png'))
+    html = html.replace('{{THEME}}', ' class="terraria"' if images else '')
+    html = html.replace('{{STYLES}}', build_styles(images, font))
     html = html.replace('{{IMPORT_MAP}}', json.dumps({'imports': imports}))
     html = html.replace('{{MAIN_MODULE}}', (root / 'src/main.js').read_text('utf-8'))
     target = root / 'web/index.html'
