@@ -27,9 +27,9 @@ def build_page(images, font):
             'border': 'UI/PanelBorder.png',
             'button': 'UI/ButtonBacking.png',
             'inner': 'UI/InnerPanelBackground.png',
-            'chest': 'Item_306.png',
+            'chest': 'Tiles_21.png',
         }
-        styles += '\n:root { --radius: 0; --chest-display: block; --border-color: #121936;\n'
+        styles += '\n:root { --radius: 0; --chest-display: grid; --border-color: #121936;\n'
         for key, path in textures.items():
             styles += f'  --{key}: url("{data_url(images / path, "image/png")}");\n'
         styles += '}'

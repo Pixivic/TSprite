@@ -109,18 +109,34 @@ button:active:enabled { transform: translateY(1px); }
   font-size: 26px;
   padding: 14px;
 }
-.dropzone::before {
-  content: "";
+.chest {
   display: var(--chest-display, none);
-  width: 64px;
-  height: 56px;
-  background: var(--chest) center / contain no-repeat;
+  font-size: 2px;
+  pointer-events: none;
   image-rendering: pixelated;
+}
+/* Each frame in Tiles_21 has a two-pixel gap between its tiles. */
+.chest span { display: flex; }
+.chest span::before, .chest span::after {
+  content: "";
+  width: 16em;
+  height: 16em;
+  background: var(--chest) -36em var(--row, 0em) / 2000em 114em no-repeat;
+  transition: background-position-y 140ms steps(3, jump-none);
+}
+.chest span::after { background-position-x: -54em; }
+.chest span:last-child::before, .chest span:last-child::after {
+  height: 18em;
+  background-position-y: calc(var(--row, 0em) - 18em);
+}
+.dropzone:is(:hover, .dragging, :has(:focus-visible)) .chest { --row: -76em; }
+@media (prefers-reduced-motion: reduce) {
+  .chest span::before, .chest span::after { transition: none; }
 }
 #browse { font-size: 23px; }
 #empty { text-align: center; color: #cad9ff; margin-top: 12px; }
 .queue-panel:has(.file-card) .dropzone { min-height: 0; flex-direction: row; flex-wrap: wrap; font-size: 21px; }
-.queue-panel:has(.file-card) .dropzone::before { display: none; }
+.queue-panel:has(.file-card) .chest { font-size: 1px; }
 .output-folder-panel { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .output-folder-panel h2 { grid-column: 1 / -1; }
 input, select { width: 100%; text-overflow: ellipsis; }
@@ -177,7 +193,7 @@ figcaption { margin-bottom: 6px; }
 @media (max-width: 780px) {
   .workspace { grid-template-columns: 100%; max-width: 580px; }
   .dropzone { min-height: 150px; }
-  .dropzone::before { width: 32px; height: 28px; }
+  .chest { font-size: 1px; }
   nav { margin-top: 12px; }
 }
 @media (max-width: 470px) {
