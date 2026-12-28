@@ -1,0 +1,26 @@
+name: Windows build
+
+on:
+  push:
+    branches: [ui-rework, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - run: go test ./...
+      - name: Build TSprite.exe
+        run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H=windowsgui" -o TSprite.exe .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TSprite
+          path: TSprite.exe
